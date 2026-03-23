@@ -11,7 +11,7 @@ const createServer = async ( ) => {
 
     const server = http.createServer(app);
 
-    server.listen(process.env.PORT, () => {
+    server.listen(process.env.PORT || 5000, () => {
         console.log("Server Is Running On Port No: ", process.env.PORT)
     })
 }

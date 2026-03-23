@@ -2,6 +2,9 @@ import express from "express";
 
 import cookieParser from "cookie-parser";
 
+// import routes
+import authRoutes from "./routes/authRoutes.js"
+
 const app = express(); // express application --> main application
 
 // Middlewares
@@ -15,5 +18,7 @@ app.get('/', (req, res) => {
     });
 });
 
+// auth routes
+app.use('/auth', authRoutes)
 
 export default app;

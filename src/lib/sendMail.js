@@ -1,6 +1,7 @@
 import nodemailer from "nodemailer";
 
 export const userEmailVerificationMail = async (to, subject, html) => {
+    return 1;
     if (
         !process.env.SMTP_HOST ||
         !process.env.SMTP_USER ||

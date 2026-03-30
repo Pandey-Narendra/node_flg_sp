@@ -1,9 +1,16 @@
 import { User } from "../../schema/user/user.js";
 
-export const checkUser = async (userEmail) => {
-    const existingUser = await User.findOne({ email: userEmail });
-    return !!existingUser;
+export const checkUserByEmail = async (email) => {
+    return !!(await User.findOne({ email }));
 };
+
+export const checkUserById = async (id) => {
+    return !!(await User.findById(id));
+};
+
+export const findUserByEmail = async (userEmail) => {
+    return await User.findOne({email: userEmail})
+}
 
 export const createUser = async (email, password, userName) => {
     const user = await User.create({
@@ -23,6 +30,11 @@ export const verifyUserEmail = async (userId) => {
 
     if (!user) {
         throw new Error("USER_NOT_FOUND");
+    }
+
+    if(user.isEmailVerified === true){
+        throw new Error("User_Already_Verified");
+        return   
     }
 
     user.isEmailVerified = true;

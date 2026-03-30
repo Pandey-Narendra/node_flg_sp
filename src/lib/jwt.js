@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-export const createUserEmailToken = (userId) => {
+export const createUserEmailVerifyToken = (userId) => {
     return jwt.sign(
         { userId },
         process.env.JWT_ACCESS_SECRET,

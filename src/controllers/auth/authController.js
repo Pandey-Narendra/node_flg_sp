@@ -1,6 +1,6 @@
 import { createUser, verifyUserEmail, checkUserByEmail, checkUserById, findUserByEmail } from "../../models/user/user.js";
 import { comparePassword, hashPassword } from "../../lib/hash.js";
-import { createUserEmailVerifyToken, verifyUserEmailToken } from "../../lib/jwt.js";
+import { createAccessToken, createUserEmailVerifyToken, verifyUserEmailToken } from "../../lib/jwt.js";
 import { appUrl } from "../../lib/helper.js";
 import { userEmailVerificationMail } from "../../lib/sendMail.js";
 
@@ -138,6 +138,8 @@ export const loginHandler = async (req, res) => {
             message: "Invalid Password"
         })
     }
+
+    const accessToken = await createAccessToken({userID: user._id, userRole: user.role, userTokenNo: user.tokenVersion});
 
     return res.status(200).json({
         message: "Login successful",

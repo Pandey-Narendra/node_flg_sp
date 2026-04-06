@@ -15,3 +15,21 @@ export const verifyUserEmailToken = (token) => {
         return null; 
     }
 };
+
+
+export const createAccessToken =async  (user) => {
+    const {userID, userRole, userTokenNo} = user;
+    return jwt.sign(
+        {userID, userRole, userTokenNo},
+        process.env.JWT_ACCESS_SECRET,
+        {expiresIn: "30m"}
+    );
+}
+
+export const verifyAccessToken = (token) => {
+    try{
+        return jwt.verify(token, process.env.JWT_ACCESS_SECRET);
+    }catch(err){
+        return null;
+    }
+}
